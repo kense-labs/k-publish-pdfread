@@ -1,6 +1,6 @@
 # k-publish-pdfread
 
-K1941 · 页面对象读取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1941 · 页面对象读取 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 PDF 文档头尾与页面对象解析器，校验 %PDF-1./%PDF-2. 文件头、%%EOF 结尾与 /Type /Page 页数统计。
 
@@ -11,7 +11,7 @@ PDF 文档头尾与页面对象解析器，校验 %PDF-1./%PDF-2. 文件头、%%
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import publish_pdfread;`：
 
 ```sh
-k add kense-labs/k-publish-pdfread --version "^0.1.0"
+k add kense-labs/k-publish-pdfread --version "^0.1.1"
 k lock
 k audit
 ```
