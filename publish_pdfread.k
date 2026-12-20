@@ -1,7 +1,7 @@
 namespace publish_pdfread;
 
 import std;
-import .internal.core;
+import .internal.publish_pdfread_core;
 
 struct PdfDoc {
     ok:         bool = false,
@@ -18,15 +18,15 @@ fn pdfread_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn open_pages(doc: const u8[:]) -> PdfDoc {
-    let v1 = core::find_p(doc, 0, "%PDF-1.") == 0;
-    let v2 = core::find_p(doc, 0, "%PDF-2.") == 0;
+    let v1 = publish_pdfread_core::find_p(doc, 0, "%PDF-1.") == 0;
+    let v2 = publish_pdfread_core::find_p(doc, 0, "%PDF-2.") == 0;
     if !v1 && !v2 {
         return PdfDoc { ok: false, rc: 1, .. };
     }
-    if core::find_p(doc, 0, "%%EOF") < 0 {
+    if publish_pdfread_core::find_p(doc, 0, "%%EOF") < 0 {
         return PdfDoc { ok: false, rc: 2, .. };
     }
-    let pages = core::count_p(doc, "/Type /Page");
+    let pages = publish_pdfread_core::count_p(doc, "/Type /Page");
     if pages <= 0 {
         return PdfDoc { ok: false, rc: 3, .. };
     }

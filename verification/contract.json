@@ -2,7 +2,7 @@
   "scope": "PDF 文档头尾与页面对象解析器，校验 %PDF-1./%PDF-2. 文件头、%%EOF 结尾与 /Type /Page 页数统计。",
   "domain": "合法多页 PDF、缺失头/尾标识与零页文档共 16 组 PDF 读取验证。",
   "mutant": [
-    "    if core::find_p(doc, 0, \"%%EOF\") < 0 {",
+    "    if publish_pdfread_core::find_p(doc, 0, \"%%EOF\") < 0 {",
     "    if false {"
   ]
 }
